@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\City;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -15,11 +16,28 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
+        User::query()->updateOrCreate([
             'email' => 'test@example.com',
+        ], [
+            'name' => 'Test User',
+            'password' => 'password',
         ]);
+
+        collect([
+            'Antwerp',
+            'Barcelona',
+            'Berlin',
+            'Brussels',
+            'Copenhagen',
+            'Ghent',
+            'Lisbon',
+            'London',
+            'Paris',
+            'Prague',
+            'Rome',
+            'Vienna',
+        ])->each(function (string $name): void {
+            City::query()->firstOrCreate(['name' => $name]);
+        });
     }
 }
